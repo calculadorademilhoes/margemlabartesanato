@@ -1,0 +1,173 @@
+[gd_scene load_steps=5 format=3 uid="uid://farm_main"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/Farm_HUD.gd" id="2"]
+[ext_resource type="Script" path="res://scenes/ToolbarHUD.gd" id="3"]
+[ext_resource type="Script" path="res://scenes/ToolWheelUI.gd" id="4"]
+
+; ============================================================
+; CENA PRINCIPAL — Fazenda (Farm.tscn)
+;
+; Farm (Node2D)
+; ├── TileMap
+; ├── Hiraku (CharacterBody2D)  ← player.gd
+; │   ├── AnimatedSprite2D
+; │   ├── CollisionShape2D      (CapsuleShape2D h=20 r=8)
+; │   ├── AreaInteracao (Area2D)
+; │   │   └── CollisionShape2D  (RectangleShape2D 28×28)
+; │   ├── AnimacaoFerramenta (AnimationPlayer)
+; │   └── Camera2D              (zoom 2×, smoothing 5)
+; └── UI (CanvasLayer)
+;     ├── HUD (Control)         ← Farm_HUD.gd  [hora/data/luz]
+;     │   ├── LabelHora
+;     │   ├── LabelData
+;     │   └── LuzAmbiente (ColorRect)
+;     ├── Toolbar (Control)     ← ToolbarHUD.gd [ferramenta equipada]
+;     │   └── Fundo (PanelContainer)
+;     │       ├── Icone (TextureRect)
+;     │       ├── LabelNome (Label)
+;     │       ├── LabelNivel (Label)
+;     │       └── BarraXP (ProgressBar)
+;     └── ToolWheelUI (Control) ← ToolWheelUI.gd [roda]
+;         └── Container (Control)
+;             ├── FundoRoda (ColorRect)
+;             ├── LabelNome (Label)
+;             ├── LabelNivel (Label)
+;             └── LabelXP (Label)
+; ============================================================
+
+[node name="Farm" type="Node2D"]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = null
+format = 2
+
+[node name="Hiraku" type="CharacterBody2D" parent="."]
+position = Vector2(320, 320)
+script = ExtResource("1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Hiraku"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hiraku"]
+
+[node name="AreaInteracao" type="Area2D" parent="Hiraku"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hiraku/AreaInteracao"]
+
+[node name="AnimacaoFerramenta" type="AnimationPlayer" parent="Hiraku"]
+
+[node name="Camera2D" type="Camera2D" parent="Hiraku"]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 5.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("2")
+
+[node name="LabelHora" type="Label" parent="UI/HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 36.0
+text = "06:00"
+horizontal_alignment = 1
+
+[node name="LabelData" type="Label" parent="UI/HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 36.0
+offset_right = -8.0
+offset_bottom = 58.0
+text = "Primavera — Dia 1, Ano 1"
+horizontal_alignment = 1
+
+[node name="LuzAmbiente" type="ColorRect" parent="UI/HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0)
+mouse_filter = 2
+
+[node name="Toolbar" type="Control" parent="UI"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -68.0
+offset_right = 100.0
+offset_bottom = -8.0
+script = ExtResource("3")
+
+[node name="Fundo" type="PanelContainer" parent="UI/Toolbar"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Icone" type="TextureRect" parent="UI/Toolbar/Fundo"]
+custom_minimum_size = Vector2(48, 48)
+stretch_mode = 5
+
+[node name="LabelNome" type="Label" parent="UI/Toolbar/Fundo"]
+text = "Enxada"
+
+[node name="LabelNivel" type="Label" parent="UI/Toolbar/Fundo"]
+text = "Nv. 1"
+
+[node name="BarraXP" type="ProgressBar" parent="UI/Toolbar/Fundo"]
+max_value = 50.0
+value = 0.0
+show_percentage = false
+
+[node name="ToolWheelUI" type="Control" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="Container" type="Control" parent="UI/ToolWheelUI"]
+mouse_filter = 2
+
+[node name="FundoRoda" type="ColorRect" parent="UI/ToolWheelUI/Container"]
+offset_left = -120.0
+offset_top = -120.0
+offset_right = 120.0
+offset_bottom = 120.0
+color = Color(0, 0, 0, 0.55)
+mouse_filter = 2
+
+[node name="LabelNome" type="Label" parent="UI/ToolWheelUI/Container"]
+offset_left = -80.0
+offset_top = -14.0
+offset_right = 80.0
+offset_bottom = 6.0
+horizontal_alignment = 1
+text = "Enxada"
+
+[node name="LabelNivel" type="Label" parent="UI/ToolWheelUI/Container"]
+offset_left = -60.0
+offset_top = 6.0
+offset_right = 60.0
+offset_bottom = 22.0
+horizontal_alignment = 1
+text = "Nível 1"
+
+[node name="LabelXP" type="Label" parent="UI/ToolWheelUI/Container"]
+offset_left = -60.0
+offset_top = 22.0
+offset_right = 60.0
+offset_bottom = 38.0
+horizontal_alignment = 1
+text = "XP: 0 / 50"

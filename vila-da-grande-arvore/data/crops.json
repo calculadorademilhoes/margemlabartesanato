@@ -1,0 +1,59 @@
+{
+  "cultivos": [
+    {
+      "id": "trigo",
+      "nome": "Trigo",
+      "estacoes": ["Primavera", "Verão"],
+      "dias_crescimento": 4,
+      "preco_semente": 10,
+      "preco_colheita": 25,
+      "descricao": "Cultivo básico, cresce rápido."
+    },
+    {
+      "id": "tomate",
+      "nome": "Tomate",
+      "estacoes": ["Verão"],
+      "dias_crescimento": 8,
+      "preco_semente": 20,
+      "preco_colheita": 60,
+      "descricao": "Suculento no calor do verão."
+    },
+    {
+      "id": "batata",
+      "nome": "Batata",
+      "estacoes": ["Primavera"],
+      "dias_crescimento": 6,
+      "preco_semente": 15,
+      "preco_colheita": 40,
+      "descricao": "Versátil na cozinha da vila."
+    },
+    {
+      "id": "uva",
+      "nome": "Uva",
+      "estacoes": ["Outono"],
+      "dias_crescimento": 10,
+      "preco_semente": 30,
+      "preco_colheita": 80,
+      "descricao": "Base do vinho da vila. Festival especial no outono."
+    },
+    {
+      "id": "morango",
+      "nome": "Morango",
+      "estacoes": ["Primavera"],
+      "dias_crescimento": 5,
+      "preco_semente": 25,
+      "preco_colheita": 50,
+      "descricao": "Favorito dos vampiros."
+    },
+    {
+      "id": "fruta_grande_arvore",
+      "nome": "Fruta da Grande Árvore",
+      "estacoes": ["Primavera", "Verão", "Outono", "Inverno"],
+      "dias_crescimento": 14,
+      "preco_semente": 0,
+      "preco_colheita": 500,
+      "descricao": "Fruta mágica rara com propriedades misteriosas.",
+      "especial": true
+    }
+  ]
+}

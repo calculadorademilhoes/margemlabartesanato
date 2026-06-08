@@ -1,0 +1,39 @@
+{
+  "monstros": [
+    {
+      "id": "lobo_infernal",
+      "nome": "Lobo-Infernal",
+      "comida_favorita": "carne_assada",
+      "funcao_na_vila": "patrulha",
+      "niveis_afeicao": ["Desconfiado","Curioso","Amigável","Leal","Eterno"]
+    },
+    {
+      "id": "aranha_demoniaca",
+      "nome": "Aranha Demoníaca",
+      "comida_favorita": "frutas_doces",
+      "funcao_na_vila": "tear",
+      "niveis_afeicao": ["Assustada","Observando","Confortável","Cooperativa","Parceira"]
+    },
+    {
+      "id": "galinha_demoniaca",
+      "nome": "Galinha Demoníaca",
+      "comida_favorita": "trigo",
+      "funcao_na_vila": "ovos_especiais",
+      "niveis_afeicao": ["Brava","Tolerante","Receptiva","Carinhosa","Companheira"]
+    },
+    {
+      "id": "vaca_sagrada",
+      "nome": "Vaca Sagrada",
+      "comida_favorita": "erva_especial",
+      "funcao_na_vila": "leite_magico",
+      "niveis_afeicao": ["Indiferente","Curiosa","Mansa","Carinhosa","Sagrada"]
+    },
+    {
+      "id": "cavalo_kentauro",
+      "nome": "Cavalo Kentauro",
+      "comida_favorita": "maca_dourada",
+      "funcao_na_vila": "transporte",
+      "niveis_afeicao": ["Arrogante","Distante","Respeitoso","Aliado","Irmão"]
+    }
+  ]
+}

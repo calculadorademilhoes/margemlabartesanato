@@ -1,0 +1,12 @@
+{
+  "construcoes": [
+    {"fase":1,"id":"cabana","nome":"Cabana do Hiraku","custo":{"madeira":20},"tamanho":[4,3],"desbloqueia":["poco","horta"]},
+    {"fase":1,"id":"poco","nome":"Poço d'Água","custo":{"pedra":10},"tamanho":[1,1],"desbloqueia":[]},
+    {"fase":1,"id":"horta","nome":"Horta Cercada","custo":{"madeira":10,"pedra":5},"tamanho":[5,5],"desbloqueia":["celeiro"]},
+    {"fase":2,"id":"celeiro","nome":"Celeiro","custo":{"madeira":40,"pedra":10},"tamanho":[5,4],"desbloqueia":["galinheiro","estabulo"]},
+    {"fase":2,"id":"galinheiro","nome":"Galinheiro","custo":{"madeira":25},"tamanho":[3,3],"desbloqueia":[]},
+    {"fase":3,"id":"forja","nome":"Forja","custo":{"pedra":30,"ferro":15},"tamanho":[3,3],"desbloqueia":["tear"]},
+    {"fase":4,"id":"templo","nome":"Templo da Grande Árvore","custo":{"madeira":60,"pedra":40,"fruta_grande_arvore":5},"tamanho":[6,5],"desbloqueia":["escola","biblioteca"]},
+    {"fase":5,"id":"portal_magico","nome":"Portal Mágico","custo":{"pedra_magica":20,"cristal":10},"tamanho":[2,3],"desbloqueia":[]}
+  ]
+}
